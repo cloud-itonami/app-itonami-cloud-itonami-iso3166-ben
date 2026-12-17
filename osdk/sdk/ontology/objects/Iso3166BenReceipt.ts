@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommercialRegistryEntry } from './CommercialRegistryEntry.js';
-import type { StatutoryObligation } from './StatutoryObligation.js';
+import type { Iso3166BenSchemeEntry } from './Iso3166BenSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TaxpayerProfile {
+export namespace Iso3166BenReceipt {
   export type PropertyKeys =
-    | 'annualTurnover'
-    | 'complianceStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ifuNumber'
-    | 'lastFilingDate'
-    | 'taxRegime'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly obligations: StatutoryObligation.ObjectSet;
-    readonly registryEntries: $SingleLinkAccessor<CommercialRegistryEntry>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BenSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualTurnover'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualTurnover: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceStatus'
-     */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace TaxpayerProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace TaxpayerProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IfuNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ifuNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastFilingDate'
+     *   display name: 'ReceiptId'
      */
-    readonly lastFilingDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaxRegime'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taxRegime: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace TaxpayerProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TaxpayerProfile, TaxpayerProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BenReceipt, Iso3166BenReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxpayerProfile.Props = keyof TaxpayerProfile.Props,
-  > = $Osdk.Instance<TaxpayerProfile, OPTIONS, K>;
+    K extends keyof Iso3166BenReceipt.Props = keyof Iso3166BenReceipt.Props,
+  > = $Osdk.Instance<Iso3166BenReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxpayerProfile.Props = keyof TaxpayerProfile.Props,
+    K extends keyof Iso3166BenReceipt.Props = keyof Iso3166BenReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TaxpayerProfile extends $ObjectTypeDefinition {
+export interface Iso3166BenReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TaxpayerProfile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166BenReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TaxpayerProfile.ObjectSet;
-    props: TaxpayerProfile.Props;
-    linksType: TaxpayerProfile.Links;
-    strictProps: TaxpayerProfile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TaxpayerProfile';
-    description: 'A taxpayer profile registered with the Direction Générale des Impôts under Décret N°2006-201, carrying an IFU (Identifiant Fiscal Unique).';
-    displayName: 'Taxpayer Profile (IFU)';
+    objectSet: Iso3166BenReceipt.ObjectSet;
+    props: Iso3166BenReceipt.Props;
+    linksType: Iso3166BenReceipt.Links;
+    strictProps: Iso3166BenReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166BenReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-BEN.';
+    displayName: 'ISO3166-BEN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface TaxpayerProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligations: $ObjectMetadata.Link<StatutoryObligation, true>;
-      registryEntries: $ObjectMetadata.Link<CommercialRegistryEntry, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BenSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualTurnover'
+       *   display name: 'CanonicalTargetId'
        */
-      annualTurnover: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceStatus'
-       */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface TaxpayerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface TaxpayerProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IfuNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      ifuNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastFilingDate'
+       *   display name: 'ReceiptId'
        */
-      lastFilingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaxRegime'
+       *   display name: 'RepositoryAnchorId'
        */
-      taxRegime: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface TaxpayerProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TaxpayerProfile';
+    rid: 'ri.Iso3166BenReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TaxpayerProfile = {
+export const Iso3166BenReceipt = {
   type: 'object',
-  apiName: 'TaxpayerProfile',
+  apiName: 'Iso3166BenReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TaxpayerProfile',
+    rid: 'ri.Iso3166BenReceipt',
   },
-} satisfies TaxpayerProfile & { internalDoNotUseMetadata: { rid: string } } as TaxpayerProfile;
+} satisfies Iso3166BenReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166BenReceipt;
