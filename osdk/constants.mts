@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-ben" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.benmarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166ben" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Ben" as const;
-export const ONTOLOGY_DISPLAY_NAME = "BEN Public-Sector Market-Entry & Procurement Compliance" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for Republic of Benin public-sector market-entry compliance covering ARMP procurement, RCCM/IFU registration, OHADA corporate law, and statutory obligations under Loi N°2020-26." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/ben-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-BEN Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-BEN: cloud-itonami-iso3166-ben" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166BenToRepositoryAnchor",
+    "fromObject": "Iso3166BenSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166BenToCanonicalParent",
+    "fromObject": "Iso3166BenSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-ben-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ProcurementDossier": "entityId",
-  "CommercialRegistryEntry": "entityId",
-  "TaxpayerProfile": "entityId",
-  "StatutoryObligation": "entityId",
-  "CompliancePhase": "entityId",
-  "GovernorCheckResult": "entityId"
+  "Iso3166BenSchemeEntry": "schemeEntryId",
+  "Iso3166BenConceptNode": "conceptNodeId",
+  "Iso3166BenCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166BenReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-market-entry-dossier": {
-    "objectType": "ProcurementDossier",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166BenSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "recompute-mpme-margin": {
-    "objectType": "GovernorCheckResult",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Iso3166BenConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-compliance-phase": {
-    "objectType": "CompliancePhase",
-    "primaryKey": "entityId"
-  },
-  "verify-rccm-validity": {
-    "objectType": "CommercialRegistryEntry",
-    "primaryKey": "entityId"
-  },
-  "file-statutory-obligation": {
-    "objectType": "StatutoryObligation",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166BenCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
